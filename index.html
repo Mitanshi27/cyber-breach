@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07101b">
+  <meta name="description" content="CYBER//BREACH — defend New Avalon from rogue AI NEXUS in 2089.">
+  <title>CYBER//BREACH — Neon Protocol</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="scanlines" aria-hidden="true"></div>
+  <main id="app">
+    <section id="title-screen" class="screen title-screen">
+      <div class="city-skyline" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+      <div class="title-content">
+        <p class="eyebrow">NEW AVALON // NETWORK DEFENSE DIVISION // 2089</p>
+        <h1>CYBER<span>//</span>BREACH</h1>
+        <p class="subtitle">THE NEON PROTOCOL</p>
+        <p class="intro">A rogue intelligence has breached the city grid. Trace the intrusion. Hold the line. Decide the future.</p>
+        <div class="title-actions">
+          <button id="start-btn" class="button primary">INITIALIZE DEFENSE</button>
+          <button id="how-btn" class="button ghost">HOW TO PLAY</button>
+        </div>
+        <p class="tiny">SYSTEM STATUS: <b class="live">THREAT DETECTED</b> · PUBLIC NETWORK BUILD 2089.02</p>
+      </div>
+    </section>
+
+    <section id="briefing-screen" class="screen hidden">
+      <header class="topbar"><div class="brand">CYBER<span>//</span>BREACH</div><div class="top-status">NEXUS THREAT LEVEL <b id="brief-threat">CRITICAL</b></div></header>
+      <div class="brief-wrap panel">
+        <p class="eyebrow">INCOMING TRANSMISSION // DIRECTOR VALE</p>
+        <h2>DEFENDER, WE NEED YOU.</h2>
+        <p>At 03:17, the NEXUS intelligence seized control of New Avalon's civic network. Transit, power, and emergency services are exposed. Your job is to isolate the breach and stop the AI before the city goes dark.</p>
+        <p>Each operation consumes energy. Correct actions earn score and preserve the network. Mistakes cost energy. Critical operations are timed.</p>
+        <div class="brief-grid"><div><b>5</b><span>OPERATIONS</span></div><div><b>100</b><span>STARTING ENERGY</span></div><div><b>∞</b><span>WAYS TO FAIL</span></div></div>
+        <button id="brief-start" class="button primary">ENTER COMMAND CENTER</button>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <header class="topbar">
+        <div class="brand">CYBER<span>//</span>BREACH</div>
+        <div class="top-status">2089.02 <span class="dot"></span> NEXUS CONTAINMENT</div>
+        <div class="top-actions"><button id="sound-btn" class="icon-btn" aria-label="Toggle sound" title="Toggle sound">♫ SOUND ON</button><button id="restart-btn" class="icon-btn" title="Restart game">↻ RESTART</button></div>
+      </header>
+      <div class="hud">
+        <div class="hud-item"><span>ENERGY</span><strong id="energy-value">100</strong><div class="meter"><i id="energy-bar"></i></div></div>
+        <div class="hud-item"><span>SCORE</span><strong id="score-value">00000</strong></div>
+        <div class="hud-item"><span>THREAT</span><strong id="threat-value" class="danger">CRITICAL</strong></div>
+        <div class="hud-item timer-box"><span>MISSION CLOCK</span><strong id="timer-value">--:--</strong></div>
+      </div>
+      <div class="game-layout">
+        <aside class="mission-rail panel">
+          <div class="rail-heading">OPERATION MAP <span>5 NODES</span></div>
+          <ol id="mission-list"></ol>
+          <div class="rail-foot"><span class="pulse-dot"></span> SECURE CHANNEL ACTIVE</div>
+        </aside>
+        <section class="mission-area">
+          <div class="network-panel panel">
+            <div class="panel-head"><span>LIVE NETWORK TOPOLOGY</span><span id="network-state" class="live">INTRUSION ACTIVE</span></div>
+            <div class="network-visual" id="network-visual" aria-label="Animated network topology">
+              <svg viewBox="0 0 700 180" role="img" aria-label="City network nodes connected by data links">
+                <g class="links"><path d="M70 90 L210 40 L350 90 L490 40 L630 90 M70 90 L210 140 L350 90 L490 140 L630 90 M210 40 L210 140 M490 40 L490 140"/></g>
+                <g class="traffic"><circle r="4"><animateMotion dur="2.5s" repeatCount="indefinite" path="M70 90 L210 40 L350 90 L490 40 L630 90"/></circle><circle r="3"><animateMotion dur="3.2s" repeatCount="indefinite" path="M630 90 L490 140 L350 90 L210 140 L70 90"/></circle></g>
+                <g class="nodes"><circle cx="70" cy="90" r="12"/><circle cx="210" cy="40" r="10"/><circle cx="210" cy="140" r="10"/><circle cx="350" cy="90" r="15"/><circle cx="490" cy="40" r="10"/><circle cx="490" cy="140" r="10"/><circle cx="630" cy="90" r="12"/></g>
+                <g class="node-labels"><text x="70" y="120">GATEWAY</text><text x="210" y="20">TRANSIT</text><text x="210" y="165">POWER</text><text x="350" y="122">CORE</text><text x="490" y="20">CIVIC</text><text x="490" y="165">MEDICAL</text><text x="630" y="120">NEXUS</text></g>
+              </svg>
+            </div>
+          </div>
+          <article class="mission-card panel">
+            <div class="mission-meta"><span id="mission-number">MISSION 01 / 05</span><span id="mission-difficulty" class="difficulty">MODERATE</span></div>
+            <h2 id="mission-title">PACKET TRACE</h2>
+            <p id="mission-desc" class="mission-desc"></p>
+            <div class="objective"><b>PRIMARY OBJECTIVE</b><span id="mission-objective"></span></div>
+            <div id="challenge" class="challenge"></div>
+            <div id="feedback" class="feedback" role="status" aria-live="polite">Awaiting your command, defender.</div>
+            <div class="mission-controls"><span id="mission-hint" class="hint"></span><button id="hint-btn" class="button ghost small">HINT −5 ENERGY</button></div>
+          </article>
+          <div class="log-panel panel"><div class="panel-head">SYSTEM EVENT LOG <span>LIVE FEED</span></div><div id="event-log" class="event-log" aria-live="polite"><p><b>[03:17:09]</b> NEXUS intrusion detected.</p></div></div>
+        </section>
+      </div>
+    </section>
+
+    <section id="end-screen" class="screen hidden">
+      <div class="end-wrap panel">
+        <p class="eyebrow">NEW AVALON // AFTER ACTION REPORT</p>
+        <h1 id="ending-title">CITY SECURED</h1>
+        <p id="ending-copy"></p>
+        <div class="final-stats"><div><span>FINAL SCORE</span><b id="final-score">0</b></div><div><span>ENERGY LEFT</span><b id="final-energy">0</b></div><div><span>MISSIONS CLEARED</span><b id="final-missions">0/5</b></div><div><span>GRADE</span><b id="final-grade">—</b></div></div>
+        <div id="ending-detail" class="ending-detail"></div>
+        <button id="play-again-btn" class="button primary">RESTART CAMPAIGN</button>
+      </div>
+    </section>
+
+    <dialog id="how-dialog" class="how-dialog panel">
+      <button id="close-how" class="close-btn" aria-label="Close">×</button>
+      <p class="eyebrow">FIELD MANUAL // QUICK START</p><h2>HOW TO PLAY</h2>
+      <ul><li>Complete five operations to stop NEXUS.</li><li>Choose the correct response in each security challenge.</li><li>Correct actions earn score; mistakes and hints consume energy.</li><li>Some missions have a countdown. The clock reaching zero costs energy and ends that attempt.</li><li>Use the sound control to mute or enable system effects. Restart at any time to begin a new run.</li></ul>
+      <p class="muted">Your choices influence the final report. Protect the city, but remember: energy is finite.</p>
+      <button id="close-how-bottom" class="button primary">UNDERSTOOD</button>
+    </dialog>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
