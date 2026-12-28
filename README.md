@@ -19,7 +19,7 @@ CYBER//BREACH is a browser-based cybersecurity puzzle game featuring five progre
 - Multiple endings and campaign restart functionality.
 - Responsive cyberpunk interface and animations.
 
-## 🛠️ Technologies
+## Technologies
 
 - HTML5
 - CSS3
@@ -28,14 +28,14 @@ CYBER//BREACH is a browser-based cybersecurity puzzle game featuring five progre
 
 No build step or package manager is required.
 
-## 🚀 Run Locally
+## Run Locally
 
 1. Download or clone this repository.
 2. Open `index.html` in a modern web browser.
 3. Start playing CYBER//BREACH.
 
 
-## 📁 Project Structure
+## Project Structure
 
 ```text
 cyber-breach/
@@ -52,14 +52,14 @@ cyber-breach/
 - `game.js` — Mission logic, answer validation, energy, scoring, countdowns, hints, synthesized sound effects, endings and restart.
 - `README.md` — Project documentation and deployment instructions.
 
-## 🎯 Controls
+## Controls
 
 - Use your mouse or touchscreen to select challenge answers.
 - Use keyboard focus to navigate interactive elements.
 - Toggle sound from the command-center header.
 - Use Restart to reset the campaign.
 
-## 🎨 Assets and Dependencies
+## Assets and Dependencies
 
 - No external image assets are required.
 - Network diagrams use inline SVG.
