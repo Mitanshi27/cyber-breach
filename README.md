@@ -1,23 +1,78 @@
-# CYBER//BREACH — Neon Protocol
+# CYBER//BREACH
 
-A self-contained, static browser game designed for GitHub Pages.
+### A Cyberpunk Cybersecurity Puzzle Adventure
 
-## Run locally
-Open `index.html` in a modern browser. No build step or package manager is required.
+In 2089, a rogue artificial intelligence called NEXUS has infiltrated the world's digital infrastructure. Step into the role of a cybersecurity specialist, defend critical systems, identify malicious activity and save the digital city.
 
-## Deploy to GitHub Pages
-1. Create a GitHub repository (for example, `cyber-breach`).
-2. Upload `index.html`, `styles.css`, and `game.js` to the repository root.
-3. In **Settings → Pages**, choose **Deploy from a branch**.
-4. Select the `main` branch and `/ (root)`, then Save.
-5. Wait for GitHub Pages to publish. The public URL will be shown on the Pages settings screen.
+## 🎮 About the Game
 
-## Files and assets
-- `index.html` — game screens, HUD, mission map, dialog, network SVG.
-- `styles.css` — responsive cyberpunk styling, animations and layout.
-- `game.js` — five missions, answer validation, energy, score, countdowns, hints, synthesized sound effects, endings and restart.
-- No external image assets are required. The network diagram is inline SVG and the city skyline is CSS-generated.
-- Google Fonts are loaded remotely for Orbitron and Rajdhani. If offline, the page falls back to monospace/system fonts.
+CYBER//BREACH is a browser-based cybersecurity puzzle game featuring five progressively challenging missions. Players must make strategic security decisions while managing limited resources and working against the clock.
 
-## Controls
-Use mouse, touch or keyboard focus to choose challenge answers. Sound can be toggled from the command-center header. Restart resets the campaign.
+## ✨ Features
+
+- Five cybersecurity missions with increasing difficulty.
+- Interactive security challenges and answer validation.
+- Countdown timer and mission failure conditions.
+- Score tracking and energy management.
+- Hints and strategic decision-making.
+- Synthesized sound effects with toggle controls.
+- Multiple endings and campaign restart functionality.
+- Responsive cyberpunk interface and animations.
+
+## 🛠️ Technologies
+
+- HTML5
+- CSS3
+- JavaScript
+- SVG graphics
+
+No build step or package manager is required.
+
+## 🚀 Run Locally
+
+1. Download or clone this repository.
+2. Open `index.html` in a modern web browser.
+3. Start playing CYBER//BREACH.
+
+
+## 📁 Project Structure
+
+```text
+cyber-breach/
+├── index.html
+├── styles.css
+├── game.js
+└── README.md
+```
+
+### File Descriptions
+
+- `index.html` — Game screens, HUD, mission map, dialogs and inline network SVG.
+- `styles.css` — Responsive cyberpunk styling, animations and layout.
+- `game.js` — Mission logic, answer validation, energy, scoring, countdowns, hints, synthesized sound effects, endings and restart.
+- `README.md` — Project documentation and deployment instructions.
+
+## 🎯 Controls
+
+- Use your mouse or touchscreen to select challenge answers.
+- Use keyboard focus to navigate interactive elements.
+- Toggle sound from the command-center header.
+- Use Restart to reset the campaign.
+
+## 🎨 Assets and Dependencies
+
+- No external image assets are required.
+- Network diagrams use inline SVG.
+- The city skyline is CSS-generated.
+- Google Fonts loads Orbitron and Rajdhani remotely.
+- System and monospace fonts provide fallbacks when offline.
+
+## 👩‍💻 Project Goal
+
+The goal of CYBER//BREACH is to make cybersecurity concepts engaging through interactive puzzles, strategic decisions and progressively challenging scenarios.
+
+**Defend the network. Outsmart the attack. Save the city.**
+
+---
+
+*Built as an interactive cybersecurity gaming project.*
